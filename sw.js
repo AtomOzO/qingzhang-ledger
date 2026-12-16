@@ -1,4 +1,4 @@
-const CACHE_NAME = 'qingzhang-pwa-v3';
+const CACHE_NAME = 'qingzhang-pwa-v4';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
@@ -24,6 +24,28 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
+  const isHtmlNav =
+    req.mode === 'navigate' ||
+    url.pathname.endsWith('/') ||
+    url.pathname.endsWith('.html');
+
+  if (isHtmlNav) {
+    // Network-first for HTML so updates appear immediately on a single refresh, with offline fallback
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req).then((c) => c || caches.match('./index.html'))),
+    );
+    return;
+  }
+
+  // Cache-first for immutable hashed JS/CSS/icon assets
   event.respondWith(
     caches.match(req).then((cached) => {
       const networkFetch = fetch(req)
