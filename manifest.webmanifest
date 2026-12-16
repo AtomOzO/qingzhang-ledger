@@ -1,0 +1,19 @@
+{
+  "name": "轻账 · 三渠道离线记账",
+  "short_name": "轻账",
+  "description": "纯本地离线记账：自动合并微信、支付宝、校园卡账单，排除非真实消费与退款抵扣。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F5F7FA",
+  "theme_color": "#F5F7FA",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
