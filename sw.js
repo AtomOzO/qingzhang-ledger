@@ -1,4 +1,5 @@
-const CACHE_NAME = 'qingzhang-pwa-v8';
+const CACHE_NAME = 'qingzhang-pwa-v9';
+const DATA_VAULT_CACHE = 'qingzhang-data-vault-v1';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
@@ -12,7 +13,11 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))),
+      Promise.all(
+        keys
+          .filter((k) => k !== CACHE_NAME && k !== DATA_VAULT_CACHE)
+          .map((k) => caches.delete(k)),
+      ),
     ),
   );
   self.clients.claim();
